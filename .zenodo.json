@@ -1,0 +1,23 @@
+{
+  "title": "Reusable Bayesian model and workflow for LAI estimation in poplar plantations",
+  "upload_type": "software",
+  "description": "<p>Code, fitted models and data accompanying the article <em>Age-dependent canopy development reveals canopy-closure transitions in short-rotation poplar plantations</em> (Bascietto, Bergante, Chiarabaglio and Chianucci, Forestry, accepted for publication).</p><p>The archive contains: Bayesian Age-Moderated Linear (AML) and Phenology-Adaptive Spline (PAS) models of plot-level LAI fitted with NDVI, EVI and remotely sensed (SL2P) LAI from Sentinel-2; the independent validation dataset and the R script that computes the validation metrics; the Google Earth Engine scripts that derive the remotely sensed predictors, with the calibration and validation plot locations. The workflow can be applied to new sites, refitted with local data and extended to other vegetation indices.</p>",
+  "creators": [
+    {
+      "name": "Bascietto, Marco",
+      "affiliation": "Consiglio per la ricerca in agricoltura e l'analisi dell'economia agraria (CREA), Centro di ricerca Ingegneria e Trasformazioni agroalimentari, Monterotondo, Italy",
+      "orcid": "0000-0002-4107-3113"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "leaf area index",
+    "poplar plantations",
+    "canopy closure",
+    "Sentinel-2",
+    "SL2P",
+    "Bayesian hierarchical models",
+    "brms",
+    "Google Earth Engine"
+  ]
+}

@@ -51,7 +51,7 @@ summaries (posterior mean and 95% credible interval) are then joined to
 the validation observations and aggregated to weekly means. Finally, the
 script computes global and phenology-stratified validation metrics
 (RMSE, MAE, bias, empirical 95% coverage, and interval width) and
-produces the multi-panel agreement/coverage plots composing Figure 5.
+produces the multi-panel agreement/coverage plots composing Figure S3 of the Supplementary material.
 
 
 ## Model Specifications
@@ -65,7 +65,7 @@ transitions). All posterior summaries (fixed effects, smooth terms,
 random effects) and posterior predictive quantities reported here were
 derived directly from this object to ensure full reproducibility.
 
-All 6 models (AML, PAS models based on EVI, NDVI, and LAI indexes datasets) are provided as serialized `brmsfit` objects, enabling direct reuse for inspection or comparison, in file `data/model.rds`.
+All 6 models (AML, PAS models based on EVI, NDVI, and LAI indexes datasets) are provided as serialized `brmsfit` objects, enabling direct reuse for inspection or comparison, in file `models/AML_PAS.rds`.
 
 The Age-Moderated Linear (AML) models describe the ontogenetic
 trajectory of LAI as a function of stand age using a sigmoidal

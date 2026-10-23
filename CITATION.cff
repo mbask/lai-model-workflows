@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: >-
+  If you use this repository, please cite the associated article
+  (preferred citation below) and the Zenodo archive of the version you used.
+title: Reusable Bayesian model and workflow for LAI estimation in poplar plantations
+type: software
+version: 1.0.0
+date-released: "2026-10-23"
+license: MIT
+repository-code: https://github.com/mbask/lai-model-workflows
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.18598217
+    description: Zenodo concept DOI (all versions)
+keywords:
+  - leaf area index
+  - poplar plantations
+  - canopy closure
+  - Sentinel-2
+  - SL2P
+  - Bayesian hierarchical models
+authors:
+  - family-names: Bascietto
+    given-names: Marco
+    orcid: "https://orcid.org/0000-0002-4107-3113"
+    affiliation: CREA, Centro di ricerca Ingegneria e Trasformazioni agroalimentari
+preferred-citation:
+  type: article
+  title: Age-dependent canopy development reveals canopy-closure transitions in short-rotation poplar plantations
+  journal: "Forestry: An International Journal of Forest Research"
+  year: 2026
+  status: in-press
+  authors:
+    - family-names: Bascietto
+      given-names: Marco
+    - family-names: Bergante
+      given-names: Sara
+    - family-names: Chiarabaglio
+      given-names: Pier Mario
+    - family-names: Chianucci
+      given-names: Francesco

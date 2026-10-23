@@ -1,0 +1,4 @@
+{"type": "FeatureCollection", "features": [
+{"type":"Feature","properties":{"plotID":"AM_003","project":"Precisionpop"},"geometry":{"type":"Point","coordinates":[8.515701350302463,45.145499750454775]}},
+{"type":"Feature","properties":{"plotID":"AM_004","project":"Precisionpop"},"geometry":{"type":"Point","coordinates":[8.51609821029622,45.14489777181256]}}
+]}

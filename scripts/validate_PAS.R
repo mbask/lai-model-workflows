@@ -337,11 +337,14 @@ lapply(
 # Generate posterior expected predictions for the PAS models (selected).
 # Output is in the same scale as the brms response used at fit time
 # (often scaled).
+# Names must match those of vld_l (EVI, LAI, NDVI), since predictions are
+# bound to the validation grid by name in Step 3.
 pred_l <- list(
-  ndvi = pred_pop_age(fit_ndvi_l$PAS, "NDVI", vld_l$NDVI),
-  evi  = pred_pop_age(fit_evi_l$PAS,  "EVI",  vld_l$EVI),
-  lai  = pred_pop_age(fit_lairs_l$PAS,  "LAIrs",  vld_l$LAI)
+  NDVI = pred_pop_age(fit_ndvi_l$PAS,  "NDVI",  vld_l$NDVI),
+  EVI  = pred_pop_age(fit_evi_l$PAS,   "EVI",   vld_l$EVI),
+  LAI  = pred_pop_age(fit_lairs_l$PAS, "LAIrs", vld_l$LAI)
 )
+stopifnot(setequal(names(pred_l), names(vld_l)))
 
 
 # ==============================================================================
@@ -360,10 +363,11 @@ lapply(
   invisible()
 
 # Bind predicted columns (LAI_mean/low/high) to the validation grid.
-# Map() pairs NDVI validation with NDVI predictions, and EVI with EVI.
+# Pair each validation table with the predictions of the same index by name
+# (Map() pairs by position, and vld_l is not in the same order as pred_l).
 vld_fit_l <- Map(
   \(x, y, cols) cbind(x, y[, ..cols]),
-  vld_l,
+  vld_l[names(pred_l)],
   pred_l,
   MoreArgs = list(cols = cfg_l$lai_cols)
 )
@@ -410,7 +414,7 @@ res_lai$dt[, .(
   Mean_IW    = mean(iw)
 ), by = .(plotID, phenoMnth)]
 
-# Combined overall table for reporting (e.g., manuscript Table 5)
+# Combined overall table for reporting (manuscript Table 4)
 (data.table::rbindlist(
   list(
     cbind(Index = "EVI",   res_evi$metrics),
@@ -443,7 +447,7 @@ cov_lai_dt  <- res_lai$dt[
 # ==============================================================================
 
 # Panel A: observed vs predicted (NDVI)
-# - color by phenoMnth (seasonal partition)
+# - color by plotID (AM_003 non-irrigated, AM_004 irrigated)
 # - dashed 1:1 line for visual assessment
 # - coord_equal + fixed limits to standardize visual comparability
 plots_l <- list(
@@ -464,8 +468,8 @@ plots_l <- list(
     theme_light()
 )
 
-# Panels C, B, D are built by reusing structure:
-# - scatter_evi: same geometry but using EVI residual table
+# Panels C, E, B, D, F are built by reusing structure:
+# - scatter_evi, scatter_lai: same geometry with the EVI and LAIrs tables
 # - cv_*: coverage by phenological month with reference line at 0.95
 plots_l <- within(
   plots_l, {
@@ -475,10 +479,10 @@ plots_l <- within(
       res_evi$dt +
       labs(title = "C) EVI Model–data agreement")
 
-    # Panel E: observed vs predicted (LAI)
+    # Panel E: observed vs predicted (LAIrs)
     scatter_lai <- scatter_ndvi +
-      res_evi$dt +
-      labs(title = "E) LAI Model–data agreement")
+      res_lai$dt +
+      labs(title = "E) LAIrs Model–data agreement")
 
     # Panel B: coverage by month (NDVI)
     cv_ndvi <- ggplot(
@@ -487,7 +491,7 @@ plots_l <- within(
     ) +
       geom_point(size = 3, show.legend = FALSE) +
       geom_hline(yintercept = 0.95, linetype = "dotted") +
-      scale_y_continuous(limits = c(0.5, 1.0)) +
+      scale_y_continuous(limits = c(0, 1)) +
       labs(
         title = "B) NDVI Coverage (95%)",
         x = "Phenological month",
@@ -500,15 +504,15 @@ plots_l <- within(
       cov_evi_dt +
       labs(title = "D) EVI Coverage (95%)")
 
-    # Panel F: coverage by month (EVI)
+    # Panel F: coverage by month (LAIrs)
     cv_lai <- cv_ndvi +
       cov_lai_dt +
-      labs(title = "F) LAI Coverage (95%)")
+      labs(title = "F) LAIrs Coverage (95%)")
 
   }
 )
 
-# Assemble final multi-panel figure (2x2)
+# Assemble final multi-panel figure (2 rows x 3 columns)
 with(
   plots_l,
   (scatter_ndvi / cv_ndvi) | (scatter_evi / cv_evi) | (scatter_lai / cv_lai)
