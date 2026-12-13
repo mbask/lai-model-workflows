@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.18598217.svg)](https://doi.org/10.5281/zenodo.18598217)
 
-This repository provides a reference implementation of a model- and workflow-based framework for Leaf Area Index (LAI) estimation in poplar systems. It accompanies the article *Age-dependent canopy development reveals canopy-closure transitions in short-rotation poplar plantations*, accepted for publication in *Forestry*, and is intended as the first contribution to a shared repository of reusable, uncertainty-aware LAI estimation models.
+This repository provides a reference implementation of a model- and workflow-based framework for Leaf Area Index (LAI) estimation in poplar systems. It accompanies the article *Age-dependent canopy development reveals canopy-closure transitions in short-rotation poplar plantations*, published in *Forestry* (https://doi.org/10.1093/forestry/cpag103), and is intended as the first contribution to a shared repository of reusable, uncertainty-aware LAI estimation models.
 
 The repository includes validation data, fitted models, reproducible R workflows and the Google Earth Engine scripts that derive the remotely sensed predictors, designed to facilitate local recalibration and operational application across other forest contexts.
 
@@ -61,11 +61,11 @@ If you use this repository, please cite both the associated article and the Zeno
 
 Article:
 
-> Bascietto, M., Bergante, S., Chiarabaglio, P. M., & Chianucci, F. (2026). Age-dependent canopy development reveals canopy-closure transitions in short-rotation poplar plantations. *Forestry: An International Journal of Forest Research*. In press.
+> Bascietto, M., Bergante, S., Chiarabaglio, P. M., & Chianucci, F. (2026). Age-dependent canopy development reveals canopy-closure transitions in short-rotation poplar plantations. *Forestry: An International Journal of Forest Research*. https://doi.org/10.1093/forestry/cpag103
 
 Zenodo archive (all versions; each release also has its own DOI, listed on the Zenodo page):
 
-> Bascietto, M. *Reusable Bayesian models and workflows for LAI estimation in poplar plantations*. Zenodo. https://doi.org/10.5281/zenodo.18598217
+> Bascietto, M. *Reusable Bayesian model and workflow for LAI estimation in poplar plantations*. Zenodo. https://doi.org/10.5281/zenodo.18598217
 
 Version 1.0.0 is the version that accompanies the article. GitHub's "Cite this repository" button uses `CITATION.cff`.
 

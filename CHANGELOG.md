@@ -4,6 +4,11 @@ All notable changes to this repository are listed here. The format follows [Keep
 
 ## [Unreleased]
 
+### Changed
+
+- Article published in *Forestry* (doi:10.1093/forestry/cpag103): DOI added to `README.md`, `CITATION.cff` and `.zenodo.json` (related identifier).
+- `README.md`: Zenodo title aligned with `.zenodo.json` and `CITATION.cff`.
+
 ## [1.0.0] - 2026-10-23
 
 ### Added
